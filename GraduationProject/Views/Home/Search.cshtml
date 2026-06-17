@@ -1,0 +1,273 @@
+﻿@model List<GraduationProject.Models.Photographer>
+
+@{
+    Layout = null;
+    var searchName = ViewBag.SearchName;
+    var searchLocation = ViewBag.SearchLocation;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائج البحث - SnapJo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff8c32;
+            --bg: #f8f9fa;
+            --dark: #1e2229;
+            --white: #ffffff;
+            --gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+        }
+
+        header {
+            background: var(--white);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+            .logo span {
+                color: var(--primary);
+            }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: #eee;
+            transition: 0.3s;
+        }
+
+            .back-link:hover {
+                color: white;
+                background: var(--dark);
+            }
+
+        .container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .search-header-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+            border-right: 5px solid var(--primary);
+        }
+
+            .search-header-box h2 {
+                margin: 0 0 10px 0;
+                font-size: 1.6rem;
+            }
+
+            .search-header-box p {
+                margin: 0;
+                color: var(--gray);
+                font-weight: 600;
+            }
+
+        .photographers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid #eaeaea;
+            transition: 0.3s;
+            text-align: center;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+                border-color: var(--primary);
+            }
+
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+        }
+
+            .avatar-box img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid var(--primary);
+            }
+
+        .card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .card .specialty {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .card .location {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card .experience {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .actions-wrapper {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .btn-detail {
+            flex: 1;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+            .btn-detail:hover {
+                background: #e07b23;
+            }
+
+        .btn-chat {
+            flex: 1;
+            text-align: center;
+            background: #2b2d42;
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+            .btn-chat:hover {
+                background: #1d1e2c;
+            }
+
+        .no-results {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 16px;
+            color: var(--gray);
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/Home/Index" class="logo">📷 Snap<span>Jo</span></a>
+        <a href="/Home/Index" class="back-link"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</a>
+    </header>
+
+    <div class="container">
+
+        <div class="search-header-box">
+            <h2>نتائج البحث والمطابقة</h2>
+            <p>
+                نتائج البحث عن: <span style="color: var(--primary)">@(!string.IsNullOrEmpty(searchName) ? searchName : "جميع المصورين")</span>
+                | في منطقة: <span style="color: var(--primary)">@(!string.IsNullOrEmpty(searchLocation) ? searchLocation : "كل المناطق")</span>
+            </p>
+        </div>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="photographers-grid">
+                @foreach (var photographer in Model)
+                {
+                    <div class="card">
+                        <div class="avatar-box">
+                            <img src="/images/default-avatar.png" alt="@photographer.User?.FullName">
+                        </div>
+
+                        <h3>@(photographer.User?.FullName ?? "مصور معتمد")</h3>
+
+                        <div class="specialty"><i class="fa-solid fa-camera"></i> @photographer.Specialty</div>
+                        <div class="location">📍 @photographer.Location، الأردن</div>
+                        <div class="experience">خبرة @photographer.YearsOfExperience سنوات</div>
+
+                        <div class="actions-wrapper">
+                            <a asp-controller="Home" asp-action="PhotographerProfile" asp-route-id="@photographer.PhotographerId" class="btn-detail">التفاصيل</a>
+
+                            <a asp-controller="Customer" asp-action="ChatWithPhotographer" asp-route-id="@photographer.PhotographerId" class="btn-chat">
+                                <i class="fa-solid fa-comments"></i> تواصل
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="no-results">
+                <i class="fa-solid fa-face-frown" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <p>عذراً، لم نجد أي مصور يطابق خيارات البحث الحالية في المنصة.</p>
+                <a href="/Home/Index" style="color: var(--primary); text-decoration: underline; font-size: 0.95rem; margin-top: 10px; display: inline-block;">اضغطي هنا للعودة والمحاولة مجدداً</a>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

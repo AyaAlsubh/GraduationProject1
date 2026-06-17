@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "الرئيسية";
+}
+@{
+    Layout = "_Layout";
+}
+
+<div class="hero-section" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1920&q=80') no-repeat center center ;background-size:cover; padding: 120px 20px; text-align: center; color: white;">
+    <h1 style="font-size: 2.8rem; font-weight: bold; margin-bottom: 15px;">احجز مصورك المثالي لأجمل لحظاتك</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 35px; color: #e0e0e0;">اختر مصورك المثالي من نخبة المصورين في الأردن ووثق ذكرياتك بأفضل جودة</p>
+
+    <div class="search-bar-container" style="background: white; max-width: 650px; margin: 0 auto; display: flex; border-radius: 50px; padding: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); direction: rtl;">
+        <input type="text" placeholder="ابحث عن مصور أو نوع التصوير..." style="flex: 1; border: none; padding: 15px 25px; border-radius: 50px; outline: none; font-size: 1rem;" />
+        <button type="button" class="btn-orange" style="background: #f18732; color: white; border: none; padding: 12px 35px; border-radius: 50px; font-size: 1rem; cursor: pointer; font-weight: bold;">ابدأ بالبحث الآن</button>
+    </div>
+</div>
+
+<div class="how-it-works" style="padding: 60px 20px; text-align: center; background-color: #fcfbf7; direction: rtl;">
+    <h2 style="font-weight: bold; color: #333; margin-bottom: 10px;">كيف <span style="color: #f18732;">يعمل؟</span></h2>
+    <p style="color: #666; margin-bottom: 40px;">ثلاث خطوات بسيطة لحجز مصورك المثالي</p>
+
+    <div class="steps-grid" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto;">
+        <div class="step-item" style="flex: 1; min-width: 250px; max-width: 300px;">
+            <div style="font-size: 2.5rem; margin-bottom: 15px;">🔍</div>
+            <h3 style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">ابحث وقارن</h3>
+            <p style="color: #777; font-size: 0.95rem; line-height: 1.6;">تصفح المصورين، وشاهد أعمالهم السابقة وقارن الأسعار بسهولة</p>
+        </div>
+
+        <div class="step-item" style="flex: 1; min-width: 250px; max-width: 300px;">
+            <div style="font-size: 2.5rem; margin-bottom: 15px;">📅</div>
+            <h3 style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">احجز موعدك</h3>
+            <p style="color: #777; font-size: 0.95rem; line-height: 1.6;">اختر التاريخ المناسب واحجز المصور مباشرة عبر المنصة</p>
+        </div>
+
+        <div class="step-item" style="flex: 1; min-width: 250px; max-width: 300px;">
+            <div style="font-size: 2.5rem; margin-bottom: 15px;">📸</div>
+            <h3 style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">استمتع بالنتيجة</h3>
+            <p style="color: #777; font-size: 0.95rem; line-height: 1.6;">احصل على صور احترافية تحفظ لحظاتك المميزة للأبد</p>
+        </div>
+    </div>
+</div>
+
+<div class="featured-photographers" style="padding: 60px 20px; text-align: center; background-color: #f7f5f0; direction: rtl; position: relative;">
+    <h2 style="font-weight: bold; color: #333; margin-bottom: 40px;">أفضل <span style="color: #f18732;">المصورين</span></h2>
+
+    <div class="slider-container" style="display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 1200px; margin: 0 auto;">
+
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer; color: #333;">&gt;</button>
+
+        <div class="cards-wrapper" style="display: flex; gap: 25px; justify-content: center; flex-wrap: wrap;">
+
+            <div class="photographer-card" style="background: white; border-radius: 15px; padding: 25px; width: 260px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center;">
+                <div style="width: 150px; height: 110px; margin: 0 auto 15px auto; border-radius: 50% / 50%; overflow: hidden;">
+                    <img src="~/assets/ahmad.jpg" alt="Ahmad Ali" style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <h3 style="font-weight: bold; font-size: 1.15rem; margin-bottom: 8px;">Ahmad Ali</h3>
+                <div style="color: #f18732; font-size: 0.95rem; margin-bottom: 8px;">5 ★</div>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px;">Irbid, Jordan 📍</p>
+                <a href="#" style="background: #f18732; color: white; text-decoration: none; padding: 8px 30px; border-radius: 5px; display: inline-block; font-size: 0.9rem; font-weight: bold;">التفاصيل</a>
+            </div>
+
+            <div class="photographer-card" style="background: white; border-radius: 15px; padding: 25px; width: 260px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center;">
+                <div style="width: 150px; height: 110px; margin: 0 auto 15px auto; border-radius: 50% / 50%; overflow: hidden;">
+                    <img src="~/assets/pexels-zaid-mohammed-86842527-10078860.jpg" alt="Ali Mahmoud" style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <h3 style="font-weight: bold; font-size: 1.15rem; margin-bottom: 8px;">Ali Mahmoud</h3>
+                <div style="color: #f18732; font-size: 0.95rem; margin-bottom: 8px;">4.8 ★</div>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px;">Amman, Jordan 📍</p>
+                <a href="#" style="background: #f18732; color: white; text-decoration: none; padding: 8px 30px; border-radius: 5px; display: inline-block; font-size: 0.9rem; font-weight: bold;">التفاصيل</a>
+            </div>
+
+            <div class="photographer-card" style="background: white; border-radius: 15px; padding: 25px; width: 260px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center;">
+                <div style="width: 150px; height: 110px; margin: 0 auto 15px auto; border-radius: 50% / 50%; overflow: hidden;">
+                    <img src="~/assets/pexels-the-cinematic-878171-31430969.jpg" alt="Sara Samer" style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <h3 style="font-weight: bold; font-size: 1.15rem; margin-bottom: 8px;">Sara Samer</h3>
+                <div style="color: #f18732; font-size: 0.95rem; margin-bottom: 8px;">4.5 ★</div>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px;">Irbid, Jordan 📍</p>
+                <a href="#" style="background: #f18732; color: white; text-decoration: none; padding: 8px 30px; border-radius: 5px; display: inline-block; font-size: 0.9rem; font-weight: bold;">التفاصيل</a>
+            </div>
+
+        </div>
+
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer; color: #333;">&lt;</button>
+    </div>
+</div>

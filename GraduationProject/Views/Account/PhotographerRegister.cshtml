@@ -1,0 +1,165 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب مصور جديد - SnapJo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff8c32;
+            --bg: #f1f2f6;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .register-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+            .input-group label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: 600;
+                color: #555;
+                font-size: 0.9rem;
+            }
+
+            .input-group input, .input-group select {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                box-sizing: border-box;
+                outline: none;
+                font-family: 'Cairo', sans-serif;
+                font-size: 0.95rem;
+            }
+
+                .input-group input:focus, .input-group select:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px rgba(255,140,50,0.1);
+                }
+
+        .btn-register {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+            .btn-register:hover {
+                background: #e07b23;
+            }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <div class="logo">SnapJo Pro 📷</div>
+        <h2>إنشاء حساب مصور جديد</h2>
+
+        <form action="/Account/PhotographerRegister" method="post">
+
+            <div class="input-group">
+                <label>الاسم كاملاً</label>
+                <input type="text" name="fullName" placeholder="مثال: خالد عبيدات" required>
+            </div>
+
+            <div class="input-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email" placeholder="name@example.com" required>
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState["Email"]?.Errors.Count > 0)
+                {
+                    <div class="error-msg">@ViewData.ModelState["Email"].Errors[0].ErrorMessage</div>
+                }
+            </div>
+
+            <div class="input-group">
+                <label>رقم الهاتف</label>
+                <input type="text" name="phoneNumber" placeholder="07XXXXXXXX" required>
+            </div>
+
+            <div class="input-group">
+                <label>التخصص التجاري</label>
+                <input type="text" name="specialty" placeholder="مثال: مصور مناسبات، بورتريه" required>
+            </div>
+
+            <div class="input-group">
+                <label>الموقع / المدينة</label>
+                <select name="location" required>
+                    <option value="اربد">اربد</option>
+                    <option value="عمان">عمان</option>
+                    <option value="الزرقاء">الزرقاء</option>
+                    <option value="العقبة">العقبة</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>سنوات الخبرة</label>
+                <input type="number" name="yearsOfExperience" min="0" placeholder="مثال: 3" required>
+            </div>
+
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-register">تسجيل الحساب والتوجه للدفع</button>
+        </form>
+    </div>
+
+</body>
+</html>

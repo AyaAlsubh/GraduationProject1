@@ -1,0 +1,57 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "تسجيل زبون جديد - SnapJo";
+}
+
+<div class="container mt-5" style="direction: rtl; text-align: right;">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 p-4">
+                <div class="card-body">
+                    <h2 class="text-center fw-bold mb-3" style="color: #27ae60;">إنشاء حساب زبون</h2>
+                    <p class="text-center text-muted mb-4">انضم إلينا وابحث عن أفضل المصورين لتوثيق لحظاتك</p>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center py-2 fw-bold">
+                            ⚠️ @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="CustomerRegister" asp-controller="Account" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">الاسم الكامل</label>
+                            <input type="text" name="fullName" class="form-control" placeholder="مثال: عمر علي" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">البريد الإلكتروني</label>
+                            <input type="email" name="email" class="form-control" placeholder="customer@example.com" required />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">كلمة المرور</label>
+                                <input type="password" name="password" class="form-control" placeholder="********" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">رقم الهاتف</label>
+                                <input type="text" name="phoneNumber" class="form-control" placeholder="07XXXXXXXX" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold fs-5 shadow-sm mt-3" style="background-color: #27ae60; border: none;">
+                            إنشاء الحساب والبدء بالتصفح 🌟
+                        </button>
+
+                    </form>
+
+                    <p class="text-center mt-4 text-muted small">
+                        لديك حساب بالفعل؟ <a href="/Account/Login" class="fw-bold text-decoration-none">تسجيل الدخول</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

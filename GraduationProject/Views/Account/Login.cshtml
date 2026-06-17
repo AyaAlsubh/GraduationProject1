@@ -1,0 +1,193 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapJo - تسجيل الدخول الموحد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff8c32;
+            --bg: #f6f3ef;
+            --dark: #2d3436;
+            --white: #ffffff;
+            --danger: #e63946;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 45px 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 10px 0;
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+
+            h2 span {
+                color: var(--primary);
+            }
+
+        p.subtitle {
+            color: #777;
+            margin: 0 0 35px 0;
+            font-size: 0.95rem;
+        }
+
+        .alert-error {
+            background-color: #ffeef0;
+            color: var(--danger);
+            border: 1px solid #ffd0d6;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+            .input-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #444;
+                font-size: 0.9rem;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 14px 16px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                box-sizing: border-box;
+                outline: none;
+                font-family: 'Cairo', sans-serif;
+                font-size: 0.95rem;
+                background: #f8fafc;
+                transition: 0.3s;
+            }
+
+                .input-group input:focus {
+                    border-color: var(--primary);
+                    background: #fff;
+                    box-shadow: 0 0 0 4px rgba(255,140,50,0.1);
+                }
+
+        .btn-login {
+            background: var(--primary); /* تحويله للبرتقالي الفخم ليتطابق مع هوية الهيدر */
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 50px; /* حواف دائرية أنيقة (Pill-shaped) */
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(255, 140, 50, 0.25);
+        }
+
+            .btn-login:hover {
+                background: #e07b23;
+                transform: translateY(-1.5px);
+                box-shadow: 0 6px 16px rgba(255, 140, 50, 0.35);
+            }
+
+            .btn-login:active {
+                transform: translateY(0);
+            }
+
+        .register-links-container {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+            .register-links-container a {
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 700;
+            }
+
+                .register-links-container a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <h2>Snap<span>Jo</span></h2>
+            <p class="subtitle">أهلاً بك مجدداً، يرجى تسجيل الدخول للمتابعة</p>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert-error">
+                    <i class="fas fa-exclamation-circle"></i> @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="input-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" name="Email" placeholder="example@mail.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPass" name="Password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">تسجيل الدخول</button>
+            </form>
+
+            <div class="register-links-container">
+                <div>
+                    <span>ليس لديك حساب؟ </span>
+                    <a asp-controller="Account" asp-action="CustomerRegister">سجل كزبون الآن</a>
+                </div>
+                <div>
+                    <span>تريد الانضمام إلينا؟ </span>
+                    <a asp-controller="Account" asp-action="PhotographerRegister">سجل كمصور محترف</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

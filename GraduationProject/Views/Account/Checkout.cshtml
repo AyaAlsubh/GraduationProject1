@@ -1,0 +1,400 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapJo - تفعيل الحساب المهني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff8c32;
+            --primary-light: #fff3eb;
+            --bg: #f6f3ef;
+            --dark: #2d3436;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* الهيدر المتناسق والفخم */
+        header {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+            .logo span {
+                color: var(--primary);
+            }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-right: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+            nav a:hover {
+                color: var(--primary);
+            }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+            flex: 1;
+        }
+
+        h2 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 35px;
+            font-size: 1rem;
+        }
+
+        /* شبكة كروت الباقات المحدثة */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .price-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+        }
+
+            .price-card:hover {
+                border-color: var(--primary);
+                transform: translateY(-4px);
+                box-shadow: 0 10px 20px rgba(255,140,50,0.05);
+            }
+
+            .price-card.selected {
+                border-color: var(--primary);
+                background-color: #fdfaf7;
+                box-shadow: 0 12px 25px rgba(255,140,50,0.08);
+            }
+
+            .price-card input[type="radio"] {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                accent-color: var(--primary);
+                width: 20px;
+                height: 20px;
+            }
+
+            .price-card h3 {
+                margin: 0 0 12px 0;
+                color: var(--dark);
+                font-size: 1.3rem;
+                font-weight: 700;
+            }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .duration {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* قسم الدفع والتحويل المالي */
+        .payment-section {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            text-align: right;
+            max-width: 650px;
+            margin: 0 auto;
+            border-top: 5px solid var(--dark);
+        }
+
+        .info-box {
+            background: #fff9f5;
+            border-right: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+            .info-box p {
+                margin: 5px 0;
+                font-weight: 600;
+                color: #333;
+            }
+
+        .upload-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        /* حاوية رفع المرفقات المتقدمة */
+        .file-input-wrapper {
+            border: 2px dashed #cbd5e1;
+            padding: 30px 20px;
+            border-radius: 16px;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .file-input-wrapper:hover {
+                border-color: var(--primary);
+                background: #fff;
+            }
+
+            .file-input-wrapper input[type="file"] {
+                display: none;
+            }
+
+        .file-icon {
+            font-size: 2.5rem;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .file-input-wrapper:hover .file-icon {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .file-text {
+            color: #64748b;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .btn-submit {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.15rem;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .btn-submit:hover {
+                background: #43494b;
+                transform: translateY(-2px);
+            }
+
+        /* الفوتر الداكن الاحترافي */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 30px 5%;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+            .footer-content .contact-info p {
+                margin: 5px 0;
+                color: #ccc;
+                font-size: 0.95rem;
+            }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+            .footer-logo span {
+                color: var(--primary);
+            }
+
+        @@media (max-width: 600px) {
+            .payment-section
+
+        {
+            padding: 25px;
+        }
+
+        .price-grid {
+            grid-template-columns: 1fr;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="/Home/Index">Snap<span>Jo</span> 📸</a>
+        <nav>
+            <a href="/Home/Aboutus">من نحن</a>
+            <a href="/Home/Index#how-it-works">كيف يعمل</a>
+            <a href="/Home/Index#best-photographers">أفضل المصورين</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>الخطوة الأخيرة: تفعيل الحساب المهني</h2>
+        <p class="subtitle">خطوة واحدة تفصلك عن تنشيط حسابك والبدء باستقبال الحجوزات والأرباح! ✨</p>
+
+        <form action="/Account/Checkout" method="post" enctype="multipart/form-data">
+
+            <div class="price-grid">
+                <div class="price-card selected" onclick="selectPackage('Basic', this)">
+                    <input type="radio" name="packageType" value="Basic" checked>
+                    <h3>الأساسية (Basic)</h3>
+                    <div class="price">10 JOD</div>
+                    <div class="duration"><i class="fa-regular fa-calendar-days"></i> صلاحية عرض 14 يوم</div>
+                </div>
+
+                <div class="price-card" onclick="selectPackage('Pro', this)">
+                    <input type="radio" name="packageType" value="Pro">
+                    <h3>المحترفة (Pro)</h3>
+                    <div class="price">25 JOD</div>
+                    <div class="duration"><i class="fa-regular fa-calendar-days"></i> صلاحية عرض 30 يوم</div>
+                </div>
+
+                <div class="price-card" onclick="selectPackage('Premium', this)">
+                    <input type="radio" name="packageType" value="Premium">
+                    <h3>المتقدمة (Premium)</h3>
+                    <div class="price">35 JOD</div>
+                    <div class="duration"><i class="fa-regular fa-calendar-days"></i> صلاحية عرض 40 يوم</div>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <div class="info-box">
+                    <p><i class="fa-solid fa-wallet" style="color: var(--primary);"></i> معلومات تحويل المحفظة الإلكترونية:</p>
+                    <p style="color: var(--primary); font-size: 1.2rem; margin-top: 8px; font-weight: 700;">Zain Cash: 0791234567</p>
+                    <p style="font-size: 0.85rem; color: #666; font-weight: normal; margin-top: 5px;">الرجاء تحويل قيمة الباقة المختارة مسبقاً إلى رقم محفظة إدارة منصة SnapJo الرسمية أعلاه.</p>
+                </div>
+
+                <div class="upload-group">
+                    <label><i class="fa-solid fa-cloud-arrow-up"></i> إرفاق لقطة شاشة لإشعار التحويل (Screenshot) *</label>
+                    <div class="file-input-wrapper" onclick="triggerFileInput(event)">
+                        <div class="file-icon"><i class="fa-regular fa-image"></i></div>
+                        <span class="file-text" id="fileLabel">اضغطي هنا لرفع صورة الوصل أو الإشعار المالي</span>
+                        <input type="file" id="fileInput" name="transactionScreenshot" accept="image/*" onchange="updateFileName(this)" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-credit-card"></i> إرسال طلب الاشتراك وتأكيد الدفع للأدمن
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <p style="font-weight: bold; color: white; font-size: 1.05rem; margin-bottom: 10px;">تواصل معنا</p>
+                <p>📞 +962 782345897</p>
+                <p>📧 snapjo@gmail.com</p>
+            </div>
+            <div class="footer-logo">Snap<span>Jo</span> © 2026</div>
+        </div>
+    </footer>
+
+    <script>
+        // دالة التبديل البصري التفاعلي وكروت الراديو
+        function selectPackage(val, element) {
+            document.querySelectorAll('.price-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+
+        // دالة آمنة لتفادي التكرار عند النقر المزدوج على الرفع
+        function triggerFileInput(event) {
+            if (event.target.tagName !== 'INPUT') {
+                document.getElementById('fileInput').click();
+            }
+        }
+
+        // دالة تحديث المظهر وتأكيد مسار رفع صورة التحويل بنجاح للعميل
+        function updateFileName(input) {
+            const label = document.getElementById('fileLabel');
+            const icon = document.querySelector('.file-icon i');
+            if (input.files && input.files.length > 0) {
+                label.innerText = "✓ تم اختيار: " + input.files[0].name;
+                label.style.color = "#2ecc71";
+                if(icon) icon.className = "fa-solid fa-circle-check";
+            } else {
+                label.innerText = "اضغطي هنا لرفع صورة الوصل أو الإشعار المالي";
+                label.style.color = "#64748b";
+                if(icon) icon.className = "fa-regular fa-image";
+            }
+        }
+    </script>
+</body>
+</html>

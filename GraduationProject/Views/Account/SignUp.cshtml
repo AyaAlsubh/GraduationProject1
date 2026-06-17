@@ -1,0 +1,42 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء حساب - SnapJo</title>
+    <link rel="stylesheet" href="~/css/style.css">
+    <style>
+        /* يمكنك إضافة تنسيقات خاصة بصفحة التسجيل هنا لتبدو كصفحة مستقلة */
+        body {
+            background: #f6f3ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .signup-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>انضم إلى مجتمع SnapJo</h2>
+        <form action="/Account/Register" method="post">
+            <input type="text" name="name" placeholder="الاسم الكامل" required>
+            <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+            <input type="password" name="password" placeholder="كلمة المرور" required>
+            <button type="submit" class="btn-orange">إنشاء حساب الآن</button>
+        </form>
+        <br>
+        <a href="/" style="color: var(--accent); text-decoration: none;">العودة للرئيسية</a>
+    </div>
+</body>
+</html>

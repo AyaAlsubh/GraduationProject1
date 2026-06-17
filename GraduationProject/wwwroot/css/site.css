@@ -1,0 +1,828 @@
+﻿/* ==========================================================================
+   1. المتغيرات والإعدادات العامة (Global Styles)
+   ========================================================================== */
+:root {
+    --primary: #ff8c32;
+    --bg: #f6f3ef;
+    --dark: #2d3436;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--dark);
+}
+
+/* ==========================================================================
+   2. هيدر وناف بار منصة SnapJo (مصحح ومحمي من التداخل)
+   ========================================================================== */
+header {
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* حاوية التوزيع الداخلي بالتساوي (يمين - وسط - يسار) */
+.navbar-container-custom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100%;
+}
+
+/* اللوجو */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+    .logo span {
+        color: var(--primary);
+    }
+
+    .logo a {
+        text-decoration: none;
+        color: var(--dark);
+    }
+
+/* ضبط العناصر على الشاشات الكبيرة (الكمبيوتر) */
+@media (min-width: 992px) {
+    .navbar-collapse {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100%;
+    }
+
+    /* دفع الروابط النصية إلى المنتصف الهندسي تماماً وعمل مسافات آمنة */
+    .nav-links-center {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding: 0;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        list-style: none;
+        gap: 25px !important;
+    }
+
+    /* دفع أزرار تسجيل الدخول إلى أقصى اليسار في الـ RTL */
+    .auth-buttons {
+        margin-right: auto !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 20px !important;
+        flex-shrink: 0;
+    }
+}
+
+/* روابط التنقل المخصصة وتأثير الـ Hover */
+.nav-link-custom {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+    .nav-link-custom:hover {
+        color: var(--primary);
+    }
+
+/* تمييز رابط لوحة الإدارة للأدمن */
+.admin-link {
+    color: #e63946 !important;
+    font-weight: 700 !important;
+}
+
+    .admin-link:hover {
+        color: #c92a3a !important;
+    }
+
+/* أزرار الحسابات وتسجيل الدخول */
+.login {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+    .login:hover {
+        color: var(--primary);
+    }
+
+.btn-orange {
+    background: var(--primary);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(255,140,50,0.2);
+}
+
+    .btn-orange:hover {
+        background: #e07b23;
+        transform: translateY(-1px);
+    }
+
+.btn-admin {
+    background: var(--dark);
+    color: white !important;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+    .btn-admin:hover {
+        background: #4a5568;
+        transform: translateY(-1px);
+    }
+
+/* ==========================================================================
+   3. أقسام الصفحة الحالية (Hero, Search, How it works, Masonry, Slider)
+   ========================================================================== */
+/* قسم الـ Hero الرئيسي */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000') no-repeat center center/cover;
+    padding: 120px 20px;
+    text-align: center;
+    color: var(--white);
+}
+
+    .hero h1 {
+        margin: 0 0 20px 0;
+        font-size: 2.8rem;
+        font-weight: 700;
+    }
+
+    .hero p {
+        margin: 0 0 35px 0;
+        font-size: 1.2rem;
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+        color: #e2e8f0;
+        line-height: 1.6;
+    }
+
+/* شريط البحث */
+.search-container-form {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.search-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+}
+
+    .search-field input, .search-field select {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: 'Cairo', sans-serif;
+        font-size: 1rem;
+        color: #333;
+    }
+
+    .search-field select {
+        cursor: pointer;
+    }
+
+.search-divider {
+    height: 30px;
+    width: 1px;
+    background-color: #ddd;
+}
+
+.btn-submit-search {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Cairo', sans-serif;
+    white-space: nowrap;
+}
+
+    .btn-submit-search:hover {
+        background-color: #e07b23;
+        transform: scale(1.02);
+    }
+
+/* قسم كيف يعمل النظام */
+.how-it-works {
+    background-color: #f6f3ef;
+    padding: 80px 5%;
+    text-align: center;
+}
+
+    .how-it-works .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .how-it-works h2 {
+        font-size: 2.3rem;
+        color: #2d3436;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+        .how-it-works h2 span {
+            color: #ff8c32;
+        }
+
+    .how-it-works .section-subtitle {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+        margin-bottom: 50px;
+        font-weight: 600;
+    }
+
+    .how-it-works .steps {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .how-it-works .step-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px 30px;
+        flex: 1;
+        min-width: 280px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.4s ease;
+        position: relative;
+        border-bottom: 4px solid transparent;
+    }
+
+        .how-it-works .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 140, 50, 0.1);
+            border-color: #ff8c32;
+        }
+
+    .how-it-works .icon-box {
+        width: 90px;
+        height: 90px;
+        background-color: #fff3eb;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 25px auto;
+        position: relative;
+        transition: all 0.4s ease;
+    }
+
+        .how-it-works .icon-box i {
+            font-size: 2.2rem;
+            color: #ff8c32;
+            transition: all 0.4s ease;
+        }
+
+    .how-it-works .step-card:hover .icon-box {
+        background-color: #ff8c32;
+    }
+
+        .how-it-works .step-card:hover .icon-box i {
+            color: #ffffff;
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+    .how-it-works .step-number {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        background: #2d3436;
+        color: #ffffff;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        font-size: 0.85rem;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    .how-it-works .step-card h3 {
+        font-size: 1.4rem;
+        color: #2d3436;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .how-it-works .step-card p {
+        font-size: 0.95rem;
+        color: #555555;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+/* شبكة الصور الـ Masonry */
+.masonry-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: 220px;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.masonry-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+}
+
+    .masonry-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+.item-tall {
+    grid-row: span 2;
+}
+
+.item-wide {
+    grid-column: span 1;
+}
+
+@media (min-width: 900px) {
+    .item-wide {
+        grid-column: span 2;
+    }
+}
+
+.masonry-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+    .masonry-overlay span {
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        transform: translateY(15px);
+        transition: transform 0.4s ease;
+    }
+
+.masonry-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 140, 50, 0.15);
+}
+
+    .masonry-item:hover img {
+        transform: scale(1.08);
+    }
+
+    .masonry-item:hover .masonry-overlay {
+        opacity: 1;
+    }
+
+        .masonry-item:hover .masonry-overlay span {
+            transform: translateY(0);
+        }
+
+/* قسم سلايدر أفضل المصورين */
+.best-photographers {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+    .best-photographers h2 span {
+        color: var(--primary);
+    }
+
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 30px auto 0;
+    position: relative;
+    direction: rtl;
+}
+
+.cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 15px 5px;
+    width: 100%;
+    justify-content: flex-start;
+    scrollbar-width: none;
+}
+
+    .cards-container::-webkit-scrollbar {
+        display: none;
+    }
+
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    width: 290px;
+    min-width: 290px;
+    text-align: center;
+    flex-shrink: 0;
+    border: none !important;
+}
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .card h3 {
+        margin: 0 0 8px 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .card .rating {
+        color: #f1c40f;
+        font-weight: bold;
+        margin: 0 0 5px 0;
+        font-size: 1rem;
+    }
+
+    .card .location {
+        color: #777;
+        font-size: 0.9rem;
+        margin: 0 0 15px 0;
+    }
+
+.btn-detail {
+    display: block;
+    background: var(--dark);
+    color: white !important;
+    text-decoration: none;
+    padding: 8px 16px; /* تم تصغير الارتفاع والعرض */
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 13px; /* تصغير حجم الخط ليتناسب مع الكرت */
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    width: auto; /* إلغاء العرض الكامل الممتد لجعل الزر صغير وفي المنتصف */
+    margin: 0 auto; /* توسيط الزر الصغير داخل الكرت */
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(43, 45, 66, 0.1);
+}
+
+    .btn-detail:hover {
+        background: var(--primary);
+        box-shadow: 0 5px 15px rgba(255, 140, 50, 0.25);
+        transform: translateY(-1.5px);
+    }
+    .btn-detail:active {
+        transform: translateY(0);
+    }
+.slider-arrow {
+    background: var(--white);
+    border: 1px solid #ddd;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    z-index: 5;
+    flex-shrink: 0;
+}
+
+    .slider-arrow:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+/* ==========================================================================
+   4. الفوتر الكامل والاحترافي للموقع
+   ========================================================================== */
+.site-footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 70px 5% 20px 5%;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 5px solid #ff8c32;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand .footer-logo {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+    .footer-brand .footer-logo span {
+        color: #ff8c32;
+    }
+
+.footer-brand .brand-description {
+    color: #bcbcbc;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #2d2d2d;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+    .social-icon:hover {
+        background-color: #ff8c32;
+        color: #ffffff;
+        transform: translateY(-5px);
+    }
+
+.footer-links h3, .footer-contact h3 {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+    font-weight: 700;
+}
+
+    .footer-links h3::after, .footer-contact h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 40px;
+        height: 3px;
+        background-color: #ff8c32;
+        border-radius: 2px;
+    }
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-links ul li {
+        margin-bottom: 12px;
+    }
+
+        .footer-links ul li a {
+            color: #bcbcbc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .footer-links ul li a i {
+                font-size: 0.75rem;
+                color: #ff8c32;
+                transition: all 0.3s ease;
+            }
+
+            .footer-links ul li a:hover {
+                color: #ff8c32;
+                padding-right: 8px;
+            }
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.contact-icon-box {
+    width: 45px;
+    height: 45px;
+    background-color: rgba(255, 140, 50, 0.1);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .contact-icon-box i {
+        color: #ff8c32;
+        font-size: 1.2rem;
+    }
+
+.contact-text span {
+    display: block;
+    font-size: 0.8rem;
+    color: #858585;
+}
+
+.contact-text p {
+    margin: 2px 0 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2d2d2d;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #858585;
+}
+
+    .footer-bottom span {
+        color: #ff8c32;
+        font-weight: bold;
+    }
+
+/* ==========================================================================
+   5. إعدادات التجاوب الشامل والشاشات الصغيرة (Responsive Design)
+   ========================================================================== */
+/* التجاوب للشاشات المتوسطة والأجهزة اللوحية (Tablets) */
+@media (max-width: 991px) {
+    /* تحويل محاذاة الناف بار عند الفتح على الموبايل لتصبح قائمة عمودية مرتبة */
+    .navbar-collapse {
+        background: var(--white);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        margin-top: 10px;
+    }
+
+    .nav-links-center {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+        margin-bottom: 20px !important;
+        padding: 0;
+        list-style: none;
+    }
+
+    .auth-buttons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    /* تحويل عناصر الفوتر لعمود واحد */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-links h3::after, .footer-contact h3::after {
+        right: 0;
+    }
+}
+
+/* التجاوب للشاشات الصغيرة والموبايل العريض */
+@media (max-width: 768px) {
+    .search-container-form {
+        flex-direction: column;
+        border-radius: 20px;
+        padding: 15px;
+    }
+
+    .search-divider {
+        display: none;
+    }
+
+    .btn-submit-search {
+        width: 100%;
+    }
+
+    .how-it-works .steps {
+        flex-direction: column;
+    }
+
+    .how-it-works .step-card {
+        width: 100%;
+    }
+}
+
+/* ضبط التجاوب الدقيق والمحكم للهواتف الذكية (max-width 425px) */
+@media (max-width: 425px) {
+    header {
+        padding: 8px 10px;
+    }
+
+        header nav.navbar {
+            padding: 5px 0;
+        }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .auth-buttons {
+        gap: 6px;
+    }
+
+    .btn-orange, .btn-admin {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        border-radius: 6px;
+    }
+
+    .login {
+        font-size: 0.78rem;
+    }
+
+}

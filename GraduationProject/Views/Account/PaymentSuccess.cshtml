@@ -1,0 +1,288 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapJo - طلبك قيد التدقيق المالي</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff8c32;
+            --primary-light: #fff3eb;
+            --bg: #f6f3ef;
+            --dark: #2d3436;
+            --white: #ffffff;
+            --text-muted: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif !important;
+            background-color: #f6f3ef !important;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* تنسيق الهيدر المتناسق */
+        header {
+            background: #ffffff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+            .logo span {
+                color: var(--primary);
+            }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-right: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* حاوية محتوى النجاح والانتظار */
+        .success-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 40px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .success-card {
+            background: #ffffff !important;
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 6px solid #ff8c32;
+            width: 100%;
+        }
+
+        /* حاوية الـ Spinner والمؤشر الحركي */
+        .status-icon-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px auto;
+        }
+
+        .loader-spinner {
+            border: 4px solid #fff3eb;
+            border-top: 4px solid #ff8c32;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            animation: spin-around 2s linear infinite;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .center-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.2rem;
+            color: #ff8c32;
+        }
+
+        h2 {
+            color: var(--dark);
+            margin: 0 0 15px 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .message-text {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .details-box {
+            background: #fafbfc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .details-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+            .details-item:last-child {
+                margin-bottom: 0;
+            }
+
+        .btn-home {
+            background: var(--dark);
+            color: white !important;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+            .btn-home:hover {
+                background: #43494b;
+                transform: translateY(-2px);
+            }
+
+        /* الفوتر الاحترافي */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 25px 5%;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+            .footer-content .contact-info p {
+                margin: 5px 0;
+                color: #ccc;
+                font-size: 0.9rem;
+            }
+
+        .footer-logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+            .footer-logo span {
+                color: var(--primary);
+            }
+
+        /* استخدام الرمز الصريح والمفرد متفادين أي تضارب */
+        @@keyframes spin-around {
+            0%
+
+        {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+
+        }
+
+        @@media (max-width: 500px) {
+            .success-card
+
+        {
+            padding: 30px 20px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="/Home/Index">Snap<span>Jo</span> 📸</a>
+        <nav>
+            <a href="#">من نحن</a>
+            <a href="#">كيف يعمل</a>
+            <a href="#">أفضل المصورين</a>
+        </nav>
+    </header>
+
+    <div class="success-container">
+        <div class="success-card">
+            <div class="status-icon-wrapper">
+                <div class="loader-spinner"></div>
+                <div class="center-icon">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+            </div>
+
+            <h2>شكراً لك، تم إرسال طلبك بنجاح!</h2>
+
+            <p class="message-text">
+                بمجرد مطابقة الأدمن للوصل المالي المرفوع مع حساب المحفظة، ستتلقى تفعيلاً فورياً لتتمكن من الدخول للوحة التحكم ورفع أعمالك وبدء استقبال الحجوزات! ✨
+            </p>
+
+            <div class="details-box">
+                <div class="details-item">
+                    <span><i class="fa-regular fa-circle-dot" style="color: var(--primary);"></i> حالة التفعيل الحالية:</span>
+                    <span style="color: #d35400; font-weight: 700; background: #fff5e6; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem;">قيد المراجعة (Pending)</span>
+                </div>
+                <div class="details-item" style="margin-top: 8px;">
+                    <span><i class="fa-regular fa-clock" style="color: var(--primary);"></i> الوقت المتوقع للمطابقة:</span>
+                    <span style="font-weight: bold; color: #2c3e50;">خلال دقائق معدودة</span>
+                </div>
+            </div>
+
+            <a href="/Home/Index" class="btn-home">
+                <i class="fa-solid fa-house"></i> العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="contact-info">
+                <p style="font-weight: bold; color: white;">تواصل معنا</p>
+                <p>📞 +962 782345897</p>
+                <p>📧 snapjo@gmail.com</p>
+            </div>
+            <div class="footer-logo">Snap<span>Jo</span> © 2026</div>
+        </div>
+    </footer>
+
+</body>
+</html>

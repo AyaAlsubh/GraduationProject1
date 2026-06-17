@@ -1,0 +1,41 @@
+﻿@model GraduationProject.Models.Package
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "تأكيد موعد الحجز";
+}
+
+<div class="container mt-5" style="direction: rtl; text-align: right;">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4">
+                <div class="card-body">
+                    <h3 class="fw-bold text-dark mb-3">🗓️ حجز جلسة تصوير جديدة</h3>
+                    <div class="alert alert-light border p-3 mb-4">
+                        <p class="mb-1"><strong>المصور:</strong> @Model.Photographer?.User?.FullName</p>
+                        <p class="mb-1"><strong>الباقة المختارة:</strong> @Model.PackageName</p>
+                        <p class="mb-0 text-success fs-5"><strong>التكلفة الإجمالية:</strong> @Model.Price JOD</p>
+                    </div>
+
+                    <form asp-action="Create" asp-controller="Booking" method="post">
+                        <input type="hidden" name="packageId" value="@Model.PackageId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">اختر تاريخ ووقت الجلسة</label>
+                            <input type="datetime-local" name="bookingDate" class="form-control" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">ملاحظات إضافية للمصور (اختياري)</label>
+                            <textarea name="notes" class="form-control" rows="3" placeholder="مثال: التصوير سيكون في الهواء الطلق، أريد التركيز على لقطات معينة..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm" style="background-color: #3498db; border: none;">
+                            إرسال طلب الحجز للمصور 🚀
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

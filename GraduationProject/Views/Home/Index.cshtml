@@ -1,0 +1,212 @@
+﻿@model List<GraduationProject.Models.Photographer>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "الرئيسية";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/site.css" />
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>احجز مصورك المثالي لأجمل لحظاتك</h1>
+        <p>اختر مصورك المثالي من نخبة المصورين في الأردن ووثق ذكرياتك بأفضل جودة</p>
+
+        <form asp-controller="Home" asp-action="Search" method="GET" class="search-container-form">
+
+            <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass" style="color: #ff8c32;"></i>
+                <input type="text" name="name" value="@ViewBag.SearchName" placeholder="ابحث عن اسم المصور أو نوع التصوير...">
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-field">
+                <i class="fa-solid fa-location-dot" style="color: #ff8c32;"></i>
+                <select name="location">
+                    <option value="">كل المحافظات</option>
+                    <option value="إربد" selected="@(ViewBag.SearchLocation == "إربد" ? "selected" : null)">إربد (Irbid)</option>
+                    <option value="عمان" selected="@(ViewBag.SearchLocation == "عمان" ? "selected" : null)">عمان (Amman)</option>
+                    <option value="الزرقاء" selected="@(ViewBag.SearchLocation == "الزرقاء" ? "selected" : null)">الزرقاء (Zarqa)</option>
+                    <option value="العقبة" selected="@(ViewBag.SearchLocation == "العقبة" ? "selected" : null)">العقبة (Aqaba)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit-search">ابدأ بالبحث الآن</button>
+        </form>
+    </div>
+</section>
+
+<section id="how-it-works" class="how-it-works">
+    <div class="container">
+        <h2>كيف <span>يعمل؟</span></h2>
+        <p class="section-subtitle">ثلاث خطوات بسيطة لحجز مصورك المثالي واقتناص ذكرياتك</p>
+
+        <div class="steps">
+            <div class="step-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span class="step-number">01</span>
+                </div>
+                <h3>ابحث وقارن</h3>
+                <p>تصفح ملفات المصورين المهنية، وشاهد معرض أعمالهم السابقة وقارن الباقات والأسعار بكل شفافية.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span class="step-number">02</span>
+                </div>
+                <h3>احجز موعدك</h3>
+                <p>اختر التاريخ والمناسبة المناسبة لك، وأمّن حجزك مباشرة ودفع العربون عبر المنصة بخطوات آمنة.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-camera-retro"></i>
+                    <span class="step-number">03</span>
+                </div>
+                <h3>استمتع بالنتيجة</h3>
+                <p>التقط جلسة التصوير الخاصة بك، واحصل على صورك الاحترافية بجودتها الكاملة مخلدةً لحظاتك للأبد.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="photo-grid-section" style="padding: 80px 20px; text-align: center; background: white; direction: rtl;">
+    <h2 style="font-size: 2.2rem; font-weight: 700; color: #2d3436; margin-bottom: 10px;">إبداعات <span style="color: #ff8c32;">مصورينا</span></h2>
+    <p style="color: #777; font-size: 1.05rem; margin-bottom: 45px;">لمحات فنية بعدسات النخبة المسجلة في منصتنا</p>
+
+    <div class="masonry-wrapper">
+        <div class="masonry-item item-tall">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding Photography">
+            <div class="masonry-overlay">
+                <span>📸 تصوير مناسبات وأعراس</span>
+            </div>
+        </div>
+
+        <div class="masonry-item">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Engagement Photography">
+            <div class="masonry-overlay">
+                <span>💍 توثيق ذكريات الخطوبة</span>
+            </div>
+        </div>
+
+        <div class="masonry-item item-wide">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Events">
+            <div class="masonry-overlay">
+                <span>🎉 تغطية المؤتمرات والفعاليات</span>
+            </div>
+        </div>
+
+        <div class="masonry-item item-tall">
+            <img src="https://images.jdmagicbox.com/v2/comp/aurangabad-maharashtra/y3/9999px240.x240.240110170400.e5y3/catalogue/the-camstory-studio-garkheda-aurangabad-maharashtra-photographers-r45mlcuutt.jpg" alt="Portrait">
+            <div class="masonry-overlay">
+                <span>👤 جلسات تصوير شخصية (Portrait)</span>
+            </div>
+        </div>
+
+        <div class="masonry-item">
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=600&q=80" alt="Nature & Travel">
+            <div class="masonry-overlay">
+                <span>🌿 تصوير خارجي وطبيعة</span>
+            </div>
+        </div>
+
+        <div class="masonry-item item-tall">
+            <img src="https://i.pinimg.com/originals/08/a6/50/08a6505ccc47fc82d80523f77528a5c9.jpg" alt="Graduation">
+            <div class="masonry-overlay">
+                <span>👤 جلسات تصوير تخرج </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="best-photographers" class="best-photographers">
+    <h2>أفضل <span>المصورين</span></h2>
+    <p style="color: #777; margin-bottom: 25px;">نخبة من صناع الإبداع المعتمدين على المنصة</p>
+
+    <div class="slider-wrapper">
+        <button class="prev slider-arrow" id="slidePrev">❮</button>
+
+        <div class="cards-container" id="brandCardsContainer" style="display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding: 15px 5px; width: 100%; justify-content: center; align-items: center;">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var photographer in Model)
+                {
+                    <div class="card" style="min-width: 270px; max-width: 290px; background: white; border-radius: 16px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); display: flex; flex-direction: column; align-items: center; justify-content: space-between; border: 1px solid #f1f2f6; flex-shrink: 0;">
+
+                        <div style="width: 95px; height: 95px; margin-bottom: 15px; position: relative; flex-shrink: 0;">
+                            <img src="@(string.IsNullOrEmpty(photographer.ProfileImageUrl) ? "/images/default-avatar.png" : photographer.ProfileImageUrl)"
+                                 alt="@photographer.User?.FullName"
+                                 style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #ff8c32; margin: 0;">
+                        </div>
+
+                        <h3 style="font-size: 1.2rem; font-weight: 700; margin: 5px 0; color: #2d3436;">@photographer.User?.FullName</h3>
+                        <p class="rating" style="color: #ff8c32; font-weight: 600; font-size: 0.95rem; margin: 6px 0;"><i class="fa-solid fa-camera"></i> @photographer.Specialty</p>
+                        <p class="location" style="font-size: 0.9rem; color: #666; margin: 4px 0;"><i class="fa-solid fa-location-dot"></i> @photographer.Location</p>
+                        <p style="font-size: 0.85rem; color: #888; margin-bottom: 15px;">خبرة @photographer.YearsOfExperience سنوات</p>
+
+                        <div style="display: flex; gap: 10px; width: 100%; margin-top: auto;">
+                            <a asp-controller="Home" asp-action="PhotographerProfile" asp-route-id="@photographer.PhotographerId" class="btn-detail" style="flex: 1; text-align: center; font-size: 0.85rem; padding: 10px 0; border-radius: 8px;">التفاصيل</a>
+
+                            <a asp-controller="Customer" asp-action="ChatWithPhotographer" asp-route-id="@photographer.PhotographerId" style="flex: 1; background-color: #2b2d42; color: white; text-decoration: none; padding: 10px 0; border-radius: 8px; font-size: 0.85rem; font-weight: 600; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 5px;">
+                                <i class="fa-solid fa-comments"></i> تواصل
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div style="width: 100%; text-align: center; color: #666; padding: 30px;">
+                    <p><i class="fa-regular fa-face-frown" style="color: #ff8c32; font-size: 2rem; margin-bottom: 8px;"></i><br>لا يوجد مصورين مسجلين يطابقون خيارات البحث الحالية.</p>
+                </div>
+            }
+        </div>
+
+        <button class="next slider-arrow" id="slideNext">❯</button>
+    </div>
+</section>
+
+<section class="feedback-section" style="padding: 80px 20px; text-align: center; background-color: #f6f3ef;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="font-size: 2.2rem; font-weight: 700; color: #2d3436; margin-bottom: 10px;">ماذا يقول <span>عملاؤنا؟</span></h2>
+        <p style="color: #777; font-size: 1.05rem; margin-bottom: 45px;">تجارب حقيقية لعملاء وثقوا لحظاتهم السعيدة عبر منصتنا</p>
+
+        <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+            <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); max-width: 350px; text-align: right; position: relative;">
+                <p style="color: #555; line-height: 1.7; font-size: 0.95rem;">"تجربة حجز رائعة وسهلة جداً! استطعت العثور على مصور محترف في إربد لجلسة تخرج وتنسيق الموعد والدفع خلال دقائق."</p>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                    <div style="font-weight: 700; color: #2d3436; font-size: 0.95rem;">أحمد عبيدات</div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); max-width: 350px; text-align: right; position: relative;">
+                <p style="color: #555; line-height: 1.7; font-size: 0.95rem;">"المنصة وفرت علي عناء طويل في البحث والمقارنة بين أسعار المصورين الفردية. تفاصيل الباقات واضحة جداً والمعاملة ممتازة."</p>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+                    <div style="font-weight: 700; color: #2d3436; font-size: 0.95rem;">سارة علي</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const container = document.getElementById('brandCardsContainer');
+        const prevBtn = document.getElementById('slidePrev');
+        const nextBtn = document.getElementById('slideNext');
+
+        if(container && prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', () => {
+                container.scrollLeft -= 300;
+            });
+            nextBtn.addEventListener('click', () => {
+                container.scrollLeft += 300;
+            });
+        }
+    </script>
+}

@@ -1,0 +1,282 @@
+﻿@model GraduationProject.Models.Photographer
+
+@{
+    ViewData["Title"] = "لوحة التحكم الإبداعية";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+    }
+
+    .main-wrapper {
+        padding: 40px;
+        max-width: 1300px;
+        margin: auto;
+    }
+
+    /* بطاقة الملف الشخصي */
+    .profile-header {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        margin-bottom: 40px;
+        border: 1px solid #f0f0f0;
+    }
+
+    .profile-img-container {
+        position: relative;
+    }
+
+        .profile-img-container img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff8c32;
+        }
+
+    .profile-info h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #111;
+        margin: 0;
+    }
+
+    .profile-info p {
+        color: #777;
+        margin: 5px 0;
+        font-size: 1.1rem;
+    }
+
+    .badge-custom {
+        background: #fff3eb;
+        color: #ff8c32;
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    /* أزرار الإجراءات */
+    .btn-edit {
+        background: #111;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+        .btn-edit:hover {
+            background: #ff8c32;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+    /* قسم معرض الأعمال */
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+    }
+
+    .portfolio-item {
+        height: 250px;
+        border-radius: 25px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+    /* جدول الحجوزات */
+    .bookings-card {
+        background: white;
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        border: 1px solid #f0f0f0;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table th {
+            color: #999;
+            font-weight: 600;
+            text-align: right;
+            padding: 15px;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .table td {
+            padding: 20px 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+    .status-confirmed {
+        color: #27ae60;
+        background: #e9f7ef;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        color: #f39c12;
+        background: #fef5e7;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-action {
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-accept {
+        background: #27ae60;
+        color: white;
+        margin-left: 5px;
+    }
+
+    .btn-reject {
+        background: #ebf0f2;
+        color: #7f8c8d;
+    }
+</style>
+
+<div class="main-wrapper">
+
+    <div class="profile-header">
+        <div class="profile-img-container">
+            <img src="@(string.IsNullOrEmpty(Model.ProfileImageUrl) ? "/images/default-avatar.jpg" : Model.ProfileImageUrl)" alt="Profile Picture">
+        </div>
+        <div class="profile-info">
+            <span class="badge-custom">مصور محترف</span>
+            <h1>@(Model.User != null ? Model.User.FullName : "يرجى تحديث اسمك")</h1>
+            <p><i class="fa-solid fa-location-dot"></i> @(Model.Location ?? "لم يتم تحديد الموقع")</p>
+            <p><i class="fa-solid fa-camera-retro"></i> التخصص: @(Model.Specialty ?? "عام")</p>
+            <p><i class="fa-solid fa-star"></i> سنوات الخبرة: @(Model.YearsOfExperience ?? 0) سنوات</p>
+
+            <a asp-action="EditProfile" asp-route-id="@Model.PhotographerId" class="btn-edit">
+                <i class="fa-solid fa-pen-to-square"></i> تعديل بياناتي وصورتي
+            </a>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>معرض أعمالي الإبداعية</span>
+        <a asp-action="EditProfile" asp-route-id="@Model.PhotographerId" class="btn-edit" style="margin:0; font-size: 0.9rem; padding: 10px 20px;">
+            <i class="fa-solid fa-plus"></i> إضافة صور جديدة
+        </a>
+    </div>
+
+    <div class="portfolio-grid">
+        @if (Model.Portfolios != null && Model.Portfolios.Any())
+        {
+            foreach (var photo in Model.Portfolios)
+            {
+                <div class="portfolio-item">
+                    <img src="@photo.ImageUrl" alt="Portfolio Image">
+                </div>
+            }
+        }
+        else
+        {
+            <p style="grid-column: 1/-1; text-align: center; color: #bbb; padding: 40px; border: 2px dashed #eee; border-radius: 20px;">لا يوجد صور في معرض أعمالك حالياً.</p>
+        }
+    </div>
+
+    <div class="section-title">
+        <span>طلبات الحجز الواردة</span>
+    </div>
+
+    <div class="bookings-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>الزبون</th>
+                    <th>التاريخ</th>
+                    <th>الوقت</th>
+                    <th>الحالة</th>
+                    <th>الإجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in Model.Bookings)
+                {
+                    <tr>
+                        <td style="font-weight:700;">@(booking.Customer?.FullName ?? "زبون خارجي")</td>
+                        <td>@booking.BookingDate.ToShortDateString()</td>
+                        <td>@booking.BookingTime</td>
+                        <td>
+                            <span class="@(booking.Status == "Confirmed" ? "status-confirmed" : "status-pending")">
+                                @booking.Status
+                            </span>
+                        </td>
+                        <td>
+                            @if (booking.Status == "Pending")
+                            {
+                                <form asp-action="AcceptBooking" method="post" style="display:inline;">
+                                    <input type="hidden" name="bookingId" value="@booking.BookingId" />
+                                    <button class="btn-action btn-accept">قبول</button>
+                                </form>
+                                <form asp-action="RejectBooking" method="post" style="display:inline;">
+                                    <input type="hidden" name="bookingId" value="@booking.BookingId" />
+                                    <button class="btn-action btn-reject">رفض</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span style="color:#ccc; font-size:0.8rem;">لا يوجد إجراء</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

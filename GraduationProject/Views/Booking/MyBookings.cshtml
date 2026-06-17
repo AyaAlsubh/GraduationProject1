@@ -1,0 +1,49 @@
+﻿@model IEnumerable<GraduationProject.Models.Booking>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "حجوزاتي الشخصية";
+}
+
+<div class="container mt-5" style="direction: rtl; text-align: right;">
+    <h2 class="fw-bold text-dark mb-4">🗓️ جدول حجوزاتك الشخصية</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-light text-center p-5 border shadow-sm">
+            <p class="text-muted mb-0 fs-5">لم تقم بإجراء أي حجز لجلسات تصوير حتى الآن.</p>
+            <a href="/Home/Index" class="btn btn-primary mt-3">تصفح المصورين الآن</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var booking in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0 text-dark">جلسة مع: @booking.Photographer?.User?.FullName</h5>
+
+                            @if (booking.Status == "Pending")
+                            {
+                                <span class="badge bg-warning text-dark">⏳ قيد الانتظار</span>
+                            }
+                            else if (booking.Status == "Confirmed")
+                            {
+                                <span class="badge bg-success">✅ تم القبول والـتأكيد</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">❌ مرفوض</span>
+                            }
+                        </div>
+                        <p class="mb-1 text-muted"><strong>الباقة:</strong> @booking.Package?.PackageName</p>
+                        <p class="mb-1 text-muted"><strong>التاريخ المحدد:</strong> @booking.BookingDate</p>
+                        <p class="mb-0 text-primary fw-bold">السعر المطلوب: @booking.TotalPrice JOD</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

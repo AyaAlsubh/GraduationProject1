@@ -1,0 +1,238 @@
+﻿@model EditCustomerProfileViewModel
+@{
+    ViewData["Title"] = "تعديل البيانات الشخصية";
+    Layout = "_Layout";
+}
+
+<div class="snapjo-profile-wrapper">
+    <div class="profile-container">
+
+        <div class="profile-header-actions">
+            <h2 class="profile-main-title">تعديل البيانات الشخصية</h2>
+            <a asp-controller="Home" asp-action="Index" class="btn-back-home">
+                <i class="fas fa-home"></i> العودة للرئيسية للبحث
+            </a>
+        </div>
+
+        <div class="profile-custom-card">
+            <div class="card-top-bar"></div>
+
+            <div class="card-content">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="profile-alert-success">
+                        ✨ @TempData["SuccessMessage"]
+                    </div>
+                }
+
+                <form asp-action="EditProfile" method="post" class="profile-form">
+
+                    <div class="form-field-group">
+                        <label class="field-label">الاسم الكامل</label>
+                        <input asp-for="FullName" class="custom-input input-rtl" placeholder="أدخل اسمك بالكامل" />
+                        <span asp-validation-for="FullName" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label class="field-label">البريد الإلكتروني</label>
+                        <input asp-for="Email" class="custom-input input-ltr" type="email" placeholder="example@mail.com" />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="form-field-group">
+                        <label class="field-label">رقم الهاتف</label>
+                        <input asp-for="PhoneNumber" class="custom-input input-ltr" placeholder="07XXXXXXXX" />
+                        <span asp-validation-for="PhoneNumber" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="profile-action-buttons">
+                        <button type="submit" class="btn-submit-save">حفظ التغييرات</button>
+                        <a asp-action="Dashboard" class="btn-cancel-action">إلغاء</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .snapjo-profile-wrapper {
+        direction: rtl;
+        text-align: right;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fcfbfa;
+        padding: 60px 20px;
+        min-height: 70vh;
+    }
+
+    .profile-container {
+        max-width: 580px;
+        margin: 0 auto;
+    }
+
+    .profile-header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .profile-main-title {
+        font-size: 1.6rem;
+        color: #212529;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .btn-back-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #ff7a34;
+        background-color: #fff;
+        border: 1px solid #ff7a34;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+        .btn-back-home:hover {
+            background-color: #ff7a34;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+    .profile-custom-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        border: 1px solid #eaeaea;
+    }
+
+    .card-top-bar {
+        height: 6px;
+        background-color: #ff7a34;
+    }
+
+    .card-content {
+        padding: 40px;
+    }
+
+    .profile-alert-success {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-right: 4px solid #2e7d32;
+    }
+
+    .form-field-group {
+        margin-bottom: 22px;
+    }
+
+    .field-label {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+
+    .custom-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ced4da;
+        border-radius: 10px;
+        font-size: 1rem;
+        color: #212529;
+        background-color: #fff;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .custom-input:focus {
+            outline: none;
+            border-color: #ff7a34;
+            box-shadow: 0 0 0 4px rgba(255, 122, 52, 0.1);
+        }
+
+    .input-rtl {
+        direction: rtl;
+        text-align: right;
+    }
+
+    .input-ltr {
+        direction: ltr;
+        text-align: left;
+    }
+
+    .field-validation-error {
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .form-divider {
+        height: 1px;
+        background-color: #eee;
+        margin: 30px 0;
+    }
+
+    .profile-action-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-submit-save {
+        flex: 2;
+        background-color: #ff7a34;
+        color: white;
+        border: none;
+        padding: 14px;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+        .btn-submit-save:hover {
+            background-color: #e56526;
+        }
+
+        .btn-submit-save:active {
+            transform: scale(0.98);
+        }
+
+    .btn-cancel-action {
+        flex: 1;
+        background-color: #f1f3f5;
+        color: #495057;
+        border: 1px solid #dee2e6;
+        padding: 14px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        text-align: center;
+        text-decoration: none;
+        transition: background-color 0.2s;
+    }
+
+        .btn-cancel-action:hover {
+            background-color: #e9ecef;
+            color: #212529 !important;
+            text-decoration: none;
+        }
+</style>

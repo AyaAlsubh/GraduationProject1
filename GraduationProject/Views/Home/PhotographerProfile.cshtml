@@ -1,0 +1,1079 @@
+﻿@model GraduationProject.Models.Photographer // تأكدي من مسار الموديل الخاص بكِ في الأعلى
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي للمصور - SnapJo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff8c32;
+            --primary-light: #fff3e8;
+            --bg: #f8f9fa;
+            --dark: #1e2229;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --radius: 20px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* هيدر عصري شفاف */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .logo span {
+                color: var(--primary);
+            }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: var(--bg);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+            .back-link:hover {
+                color: var(--white);
+                background: var(--dark);
+            }
+
+        /* بانر الخلفية العريضة مع ظلال مدمجة */
+        .banner {
+            height: 340px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            position: relative;
+        }
+        /* حاوية بروفايل المصور بتصميم عائم متطور */
+        .profile-container {
+            max-width: 1140px;
+            margin: -120px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .profile-right {
+            display: flex;
+            gap: 35px;
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .avatar-wrapper {
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: 0.4s ease;
+        }
+
+            .profile-avatar:hover {
+                transform: scale(1.03);
+            }
+
+        .info-details {
+            flex: 1;
+        }
+
+            .info-details h1 {
+                font-size: 2.4rem;
+                margin: 0 0 8px 0;
+                font-weight: 800;
+                color: #1a1d20;
+            }
+
+        .location {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+            .location i {
+                color: var(--primary);
+            }
+
+        .rating {
+            color: #f1c40f;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .rating span {
+                color: var(--gray);
+                font-weight: normal;
+                font-size: 0.9rem;
+            }
+
+        .bio-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin: 0 0 10px 0;
+            color: var(--dark);
+        }
+
+        .bio-text {
+            color: #525a66;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* كروت التفاصيل الفنية المصغرة */
+        .meta-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin-top: 35px;
+        }
+
+        .meta-card-item {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+            transition: 0.3s ease;
+        }
+
+            .meta-card-item:hover {
+                border-color: var(--primary);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            }
+
+        .meta-card-icon {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .meta-card-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .meta-card-value {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* الجانب الأيسر: السعر والإجراءات الفورية */
+        .profile-left-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            min-width: 240px;
+            background: #fffbfa;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px dashed rgba(255,140,50,0.3);
+            align-self: center;
+        }
+
+        .price-tag {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            width: 100%;
+        }
+
+            .price-tag span {
+                font-size: 0.9rem;
+                color: var(--gray);
+                font-weight: 600;
+            }
+
+        .btn-action-book {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(255,140,50,0.25);
+        }
+
+            .btn-action-book:hover {
+                background: #e07b23;
+                transform: translateY(-3px);
+                box-shadow: 0 12px 25px rgba(255,140,50,0.35);
+            }
+
+        /* ستايل زر التعديل المضاف */
+        .btn-action-edit {
+            background: var(--dark);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            padding: 12px 0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+            .btn-action-edit:hover {
+                background: #333b46;
+            }
+
+        .status-chat {
+            color: #6c5ce7;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+            .status-chat:hover {
+                background: rgba(108, 92, 231, 0.08);
+            }
+
+            .status-chat span {
+                width: 8px;
+                height: 8px;
+                background-color: #2ed573;
+                border-radius: 50%;
+                display: inline-block;
+                animation: pulse 1.5s infinite;
+            }
+
+        @@keyframes pulse {
+            0%
+
+        {
+            transform: scale(0.9);
+            opacity: 0.7;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(0.9);
+            opacity: 0.7;
+        }
+
+        }
+
+        /* شريط التبويب العريض (Tabs) */
+        .profile-tabs {
+            max-width: 1100px;
+            margin: 40px auto 20px;
+            padding: 0 20px;
+            display: flex;
+            gap: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        .tab-item {
+            padding: 12px 25px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+            .tab-item.active {
+                color: var(--primary);
+                border-bottom-color: var(--primary);
+            }
+
+        /* لوحات المحتوى وإدارة إخفائها وإظهارها بالأنيميشن السلس */
+        .tab-panel {
+            display: none;
+            animation: fadeInTab 0.4s ease forwards;
+        }
+
+            .tab-panel.active-panel {
+                display: block;
+            }
+
+        @@keyframes fadeInTab {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        /* ستايل لوحة معرض الأعمال */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 18px;
+            overflow: hidden;
+            height: 280px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            position: relative;
+            cursor: pointer;
+        }
+
+            .gallery-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+
+            .gallery-item::after {
+                content: '🔍 عرض كامل';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.4);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 1rem;
+                opacity: 0;
+                transition: 0.4s ease;
+            }
+
+            .gallery-item:hover img {
+                transform: scale(1.08);
+            }
+
+            .gallery-item:hover::after {
+                opacity: 1;
+            }
+
+        /* ستايل كروت الباقات المجهزة للربط */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            border: 1px solid #eaeaea;
+            text-align: center;
+            position: relative;
+            transition: 0.3s;
+        }
+
+            .package-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+                border-color: var(--primary);
+            }
+
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .package-card h3 {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            color: var(--dark);
+        }
+
+        .pack-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .pack-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            text-align: right;
+        }
+
+            .pack-features li {
+                margin-bottom: 12px;
+                font-weight: 600;
+                color: #525a66;
+                font-size: 0.95rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .pack-features li i {
+                    color: #2ed573;
+                }
+
+        .btn-pack-book {
+            background: var(--dark);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-family: 'Cairo';
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .btn-pack-book:hover {
+                background: var(--primary);
+            }
+
+        /* ستايل مراجعات وتقييمات العملاء */
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 850px;
+            margin: 10px auto 0;
+        }
+
+        .review-item {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .user-initials {
+            width: 45px;
+            height: 45px;
+            background: #fff3e8;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .review-user h4 {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .review-stars {
+            font-size: 0.85rem;
+        }
+
+        .review-text {
+            color: #525a66;
+            line-height: 1.7;
+            margin: 0;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+
+        /* زر المحادثة العائم الدائري */
+        .floating-chat-trigger {
+            position: fixed;
+            bottom: 35px;
+            left: 35px;
+            width: 65px;
+            height: 65px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 25px rgba(255,140,50,0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+            .floating-chat-trigger:hover {
+                transform: scale(1.1) rotate(5deg);
+            }
+
+        /* صندوق الدردشة الجانبي المطور */
+        .chat-sidebar {
+            position: fixed;
+            bottom: 115px;
+            left: 35px;
+            width: 330px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+            animation: slideUp 0.3s ease;
+        }
+
+        .chat-header {
+            background: var(--dark);
+            color: white;
+            padding: 18px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .chat-header .close-chat {
+                cursor: pointer;
+                font-size: 1.4rem;
+                transition: 0.2s;
+            }
+
+                .chat-header .close-chat:hover {
+                    color: var(--primary);
+                }
+
+        .chat-body {
+            padding: 20px;
+            height: 260px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .msg-received {
+            background: var(--white);
+            padding: 12px 16px;
+            border-radius: 14px;
+            max-width: 80%;
+            font-size: 0.95rem;
+            align-self: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            line-height: 1.5;
+        }
+
+        .chat-footer {
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #eaeaea;
+            background: white;
+        }
+
+            .chat-footer input {
+                flex: 1;
+                padding: 12px;
+                border: 1px solid #e0e0e0;
+                border-radius: 10px;
+                font-family: 'Cairo', sans-serif;
+                outline: none;
+                font-size: 0.95rem;
+            }
+
+            .chat-footer button {
+                background: var(--primary);
+                color: white;
+                border: none;
+                padding: 0 18px;
+                border-radius: 10px;
+                cursor: pointer;
+                font-weight: 700;
+                transition: 0.2s;
+            }
+
+                .chat-footer button:hover {
+                    background: #e07b23;
+                }
+
+        /* النافذة المنبثقة لحجز موعد (Booking Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 34, 41, 0.6);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 480px;
+            padding: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            position: relative;
+            animation: slideUp 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @@keyframes slideUp {
+            from
+
+        {
+            transform: translateY(40px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: 0.2s;
+        }
+
+            .modal-close:hover {
+                color: var(--dark);
+            }
+
+        .modal-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: right;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 700;
+                margin-bottom: 8px;
+                color: var(--dark);
+                font-size: 0.95rem;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+            background: #fafafa;
+        }
+
+            .form-control:focus {
+                border-color: var(--primary);
+                background: var(--white);
+                box-shadow: 0 0 0 4px rgba(255,140,50,0.12);
+            }
+
+        textarea.form-control {
+            height: 110px;
+            resize: none;
+        }
+
+        .btn-modal-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255,140,50,0.2);
+        }
+
+            .btn-modal-submit:hover {
+                background: #e07b23;
+                transform: translateY(-1px);
+            }
+
+        footer {
+            background: var(--dark);
+            color: #a0a5b0;
+            padding: 25px 5%;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 40px;
+        }
+
+            footer span {
+                color: var(--primary);
+            }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/Home/Index" class="logo"> Snap<span>Jo</span></a>
+        <a href="/Home/Index" class="back-link"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</a>
+    </header>
+
+    <div class="banner"></div>
+
+    <div class="profile-container">
+        <div class="profile-card">
+
+            <div class="profile-right">
+                <div class="avatar-wrapper">
+                    <img class="profile-avatar" src="@(string.IsNullOrEmpty(Model.ProfileImageUrl) ? "https://images.unsplash.com/photo-1494790108377-be9c29b29330" : Model.ProfileImageUrl)" />
+                </div>
+                <div class="info-details">
+                    <h1>@Model.User?.FullName</h1>
+                    <div class="location"><i class="fa-solid fa-location-dot"></i> @Model.Location، الأردن</div>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 <span>(120 تقييم)</span></div>
+
+                    <h3 class="bio-title">نبذة عني</h3>
+                    <p class="bio-text">@Model.Bio</p>
+
+                    <div class="meta-cards-grid">
+                        <div class="meta-card-item">
+                            <div class="meta-card-icon"><i class="fa-solid fa-camera"></i></div>
+                            <div class="meta-card-label">التخصص</div>
+                            <div class="meta-card-value">@Model.Specialty</div>
+                        </div>
+                        <div class="meta-card-item">
+                            <div class="meta-card-icon"><i class="fa-solid fa-briefcase"></i></div>
+                            <div class="meta-card-label">الخبرة</div>
+                            <div class="meta-card-value">@(Model.YearsOfExperience ?? 0) سنوات</div>
+                        </div>
+                        <div class="meta-card-item">
+                            <div class="meta-card-icon"><i class="fa-solid fa-gears"></i></div>
+                            <div class="meta-card-label">المعدات</div>
+                            <div class="meta-card-value">أدوات تصوير احترافية</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-left-actions">
+                <div class="price-tag">@(Model.Packages?.FirstOrDefault()?.Price ?? 45) JOD <span> / ساعة</span></div>
+                <button class="btn-action-book" id="openBookingModal">احجز جلسة الآن</button>
+
+                <a href="/Home/EditProfile/@Model.PhotographerId" class="btn-action-edit"><i class="fa-solid fa-user-gear"></i> تعديل الحساب</a>
+
+                <div class="status-chat" id="triggerSidebarChat">
+                    <span></span> متاح للمحادثة الفورية
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="profile-tabs">
+        <div class="tab-item active">معرض الأعمال والجلسات</div>
+        <div class="tab-item">الباقات والخدمات</div>
+        <div class="tab-item">الآراء والتقييمات</div>
+    </div>
+
+    <section class="tab-content-section" style="max-width: 1140px; margin: 0 auto; padding: 0 20px;">
+
+        <div id="gallery-tab-content" class="tab-panel active-panel">
+            <div class="gallery-grid">
+                @if (Model.Portfolios != null && Model.Portfolios.Any())
+                {
+                    foreach (var photo in Model.Portfolios)
+                    {
+                        <div class="gallery-item">
+                            <img src="@photo.ImageUrl" alt="Photographer Work">
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Default Work 1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Default Work 2">
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div id="packages-tab-content" class="tab-panel">
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-badge">شائع</div>
+                    <h3>باقة المناسبات العائلية</h3>
+                    <div class="pack-price">120 JOD</div>
+                    <ul class="pack-features">
+                        <li><i class="fa-solid fa-check"></i> تصوير لمدة 3 ساعات متواصلة</li>
+                        <li><i class="fa-solid fa-check"></i> تعديل واحترافية لـ 50 صورة</li>
+                        <li><i class="fa-solid fa-check"></i> تسليم الصور عبر رابط سحابي خاص</li>
+                    </ul>
+                    <button class="btn-pack-book" onclick="document.getElementById('openBookingModal').click();">اختيار الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    <h3>جلسة بورتريه شخصية</h3>
+                    <div class="pack-price">50 JOD</div>
+                    <ul class="pack-features">
+                        <li><i class="fa-solid fa-check"></i> تصوير خارجي لمدة ساعة كاملة</li>
+                        <li><i class="fa-solid fa-check"></i> تعديل واحترافية لـ 15 صورة</li>
+                        <li><i class="fa-solid fa-check"></i> إمكانية اختيار الموقع المفضل في إربد</li>
+                    </ul>
+                    <button class="btn-pack-book" onclick="document.getElementById('openBookingModal').click();">اختيار الباقة</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="reviews-tab-content" class="tab-panel">
+            <div class="reviews-list">
+                <div class="review-item">
+                    <div class="review-user">
+                        <div class="user-initials">م ع</div>
+                        <div>
+                            <h4>محمد عبيدات</h4>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">تعامل راقي جداً والتزام بالوقت، الصور طلعت بتجنن وتعديل الألوان والـ Retouch كان طبيعي ومش مبالغ فيه. بنصح بالتعامل معه بشدة!</p>
+                </div>
+
+                <div class="review-item">
+                    <div class="review-user">
+                        <div class="user-initials">ر أ</div>
+                        <div>
+                            <h4>رانيا أحمد</h4>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">جربته بجلسة تصوير عائلية بالهواء الطلق، صبور جداً مع الأطفال وبيعرف ياخد لقطات عفوية ممتازة بدون تصنّع.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="floating-chat-trigger" id="floatingChatBtn">
+        <i class="fa-solid fa-message"></i>
+    </div>
+
+    <div class="chat-sidebar" id="chatSidebarBox">
+        <div class="chat-header">
+            <span>محادثة @Model.User?.FullName</span>
+            <span class="close-chat" id="closeChatBtn">&times;</span>
+        </div>
+        <div class="chat-body">
+            <div class="msg-received">أهلاً بك! يمكنك الاستفسار عن أي تفاصيل بخصوص الحجوزات أو الباقات هنا.</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" placeholder="اكتب استفسارك هنا...">
+            <button>إرسال</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bookingModalOverlay">
+        <div class="modal-box">
+            <span class="modal-close" id="closeBookingModalBtn">&times;</span>
+            <div class="modal-title">حجز موعد جديد</div>
+            <div class="modal-subtitle">يرجى ملء البيانات لتأكيد حجز الجلسة الفنية مع المصور</div>
+
+            <form>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar-days"></i> تاريخ وتوقيت الجلسة</label>
+                    <input type="date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-sliders"></i> تصنيف ونوع التصوير</label>
+                    <select class="form-control">
+                        <option>بورتريه شخصي (Portrait)</option>
+                        <option>تغطية مناسبات وعائلي</option>
+                        <option>تصوير تجاري ومنتجات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-pen"></i> تفاصيل أو شروط خاصة للمصور</label>
+                    <textarea class="form-control" placeholder="مثال: التصوير خارجي في مدينة إربد، نحتاج تعديل سريع..."></textarea>
+                </div>
+                <button type="button" class="btn-modal-submit" id="submitBookingForm">تأكيد طلب الحجز 📅</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. منطق التبديل والتحكم بالتبويبات الـ Tabs ميكانيكياً
+            const tabs = document.querySelectorAll('.profile-tabs .tab-item');
+            const panels = document.querySelectorAll('.tab-content-section .tab-panel');
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    panels.forEach(panel => panel.classList.remove('active-panel'));
+                    panels[index].classList.add('active-panel');
+                });
+            });
+
+            // 2. دالة التحكم في نافذة الحجز المنبثقة (Booking Modal)
+            const bookingModal = document.getElementById('bookingModalOverlay');
+            const openBookingBtn = document.getElementById('openBookingModal');
+            const closeBookingBtn = document.getElementById('closeBookingModalBtn');
+            const submitBooking = document.getElementById('submitBookingForm');
+
+            openBookingBtn.addEventListener('click', () => bookingModal.style.display = 'flex');
+            closeBookingBtn.addEventListener('click', () => bookingModal.style.display = 'none');
+
+            submitBooking.addEventListener('click', () => {
+                alert('تم تسجيل طلب الحجز المبدئي بنجاح!');
+                bookingModal.style.display = 'none';
+            });
+
+            // 3. التحكم بصندوق المحادثة الفورية
+            const chatBtn = document.getElementById('floatingChatBtn');
+            const chatTrigger = document.getElementById('triggerSidebarChat');
+            const chatBox = document.getElementById('chatSidebarBox');
+            const closeChat = document.getElementById('closeChatBtn');
+
+            chatBtn.addEventListener('click', () => chatBox.style.display = (chatBox.style.display === 'flex' ? 'none' : 'flex'));
+            chatTrigger.addEventListener('click', () => chatBox.style.display = 'flex');
+            closeChat.addEventListener('click', () => chatBox.style.display = 'none');
+        });
+    </script>
+</body>
+</html>
